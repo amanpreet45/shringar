@@ -1,0 +1,21 @@
+{
+  "overview": "A premium Indian women's fashion e-commerce platform featuring kurtas, sarees, salwar suits, and ethnic wear. Browse curated collections, filter by style, add to cart, and checkout with ease.",
+  "features": [
+    "Product catalog with 12+ Indian women's dresses",
+    "Search and advanced filters (price, size, color, fabric)",
+    "Product detail pages with size guide and ratings",
+    "Add to cart, wishlist, and checkout flow",
+    "Order history and user profile via Internet Identity login",
+    "Mobile-responsive design"
+  ],
+  "category": "e-commerce",
+  "tags": [
+    "fashion",
+    "women",
+    "india",
+    "dresses",
+    "ecommerce",
+    "ethnic-wear"
+  ],
+  "last_updated": "2026-04-11T09:23:20.377Z"
+}

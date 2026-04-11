@@ -1,0 +1,133 @@
+// Version: 1.0.0
+type Address__175912953 =
+  {
+    city : Text;
+    fullName : Text;
+    line1 : Text;
+    line2 : Text;
+    phone : Text;
+    pincode : Text;
+    state : Text
+  };
+type Address__295847422 = Address__175912953;
+type CartItem__1044444615 =
+  {
+    color : Text;
+    productId : ProductId__593108714;
+    quantity : Nat;
+    size : Text
+  };
+type Cart__949090555 =
+  {
+    items : [CartItem__1044444615];
+    updatedAt : Int;
+    userId : UserId__445290797
+  };
+type Category__403107212 = Category__936342486;
+type Category__936342486 =
+  {#casual; #ethnic; #kurta; #partyWear; #salwar; #saree};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OrderId__197865225 = Nat;
+type OrderId__521176343 = OrderId__197865225;
+type OrderItem__241319351 =
+  {
+    color : Text;
+    price : Nat;
+    productId : Nat;
+    productName : Text;
+    quantity : Nat;
+    size : Text
+  };
+type OrderStatus__272730104 = OrderStatus__393009242;
+type OrderStatus__393009242 =
+  {#cancelled; #confirmed; #delivered; #pending; #shipped};
+type Order__141779993 =
+  {
+    createdAt : Int;
+    id : OrderId__521176343;
+    items : [OrderItem__241319351];
+    paymentMethod : PaymentMethod__972042942;
+    shippingAddress : Address__175912953;
+    status : OrderStatus__272730104;
+    totalAmount : Nat;
+    updatedAt : Int;
+    userId : UserId__41638867
+  };
+type PaymentMethod__46913440 = {#card; #cod; #netBanking; #upi};
+type PaymentMethod__972042942 = PaymentMethod__46913440;
+type ProductId__160010635 = Nat;
+type ProductId__324763372 = ProductId__160010635;
+type ProductId__490034520 = ProductId__160010635;
+type ProductId__593108714 = ProductId__160010635;
+type Product__389207432 =
+  {
+    brand : Text;
+    category : Category__403107212;
+    colors : [Text];
+    description : Text;
+    discountPercent : Nat;
+    discountedPrice : Nat;
+    fabric : Text;
+    id : ProductId__324763372;
+    images : [Text];
+    inStock : Bool;
+    name : Text;
+    originalPrice : Nat;
+    ratingAvg : Nat;
+    ratingCount : Nat;
+    sizes : [Text]
+  };
+type UserId__158757552 = Principal;
+type UserId__41638867 = UserId__158757552;
+type UserId__445290797 = UserId__158757552;
+type UserId__609471970 = UserId__158757552;
+type UserId__914439993 = UserId__158757552;
+type UserProfile__446616884 =
+  {
+    addresses : [Address__295847422];
+    createdAt : Int;
+    email : Text;
+    name : Text;
+    phone : Text;
+    userId : UserId__914439993
+  };
+type Wishlist__310109822 =
+  {productIds : [ProductId__490034520]; userId : UserId__609471970};
+actor {
+  stable carts :
+    {
+      var root : Node__46230540<UserId__445290797, Cart__949090555>;
+      var size : Nat__490723111
+    };
+  stable nextProductId : Nat;
+  stable orders :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Order__141779993]];
+      var elementIndex : Nat__490723111
+    };
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__389207432]];
+      var elementIndex : Nat__490723111
+    };
+  stable profiles :
+    {
+      var root : Node__46230540<UserId__914439993, UserProfile__446616884>;
+      var size : Nat__490723111
+    };
+  stable wishlists :
+    {
+      var root : Node__46230540<UserId__609471970, Wishlist__310109822>;
+      var size : Nat__490723111
+    }
+};

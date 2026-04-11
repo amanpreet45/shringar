@@ -1,0 +1,138 @@
+type Wishlist = 
+ record {
+   productIds: vec ProductId;
+   userId: UserId;
+ };
+type UserProfile = 
+ record {
+   addresses: vec Address;
+   createdAt: int;
+   email: text;
+   name: text;
+   phone: text;
+   userId: UserId;
+ };
+type UserId = principal;
+type ProductId = nat;
+type ProductFilter = 
+ record {
+   category: opt Category;
+   color: opt text;
+   keyword: opt text;
+   maxPrice: opt nat;
+   minPrice: opt nat;
+   minRating: opt nat;
+   size: opt text;
+ };
+type Product = 
+ record {
+   brand: text;
+   category: Category;
+   colors: vec text;
+   description: text;
+   discountPercent: nat;
+   discountedPrice: nat;
+   fabric: text;
+   id: ProductId;
+   images: vec text;
+   inStock: bool;
+   name: text;
+   originalPrice: nat;
+   ratingAvg: nat;
+   ratingCount: nat;
+   sizes: vec text;
+ };
+type PlaceOrderRequest = 
+ record {
+   paymentMethod: PaymentMethod;
+   shippingAddress: Address;
+ };
+type PaymentMethod = 
+ variant {
+   card;
+   cod;
+   netBanking;
+   upi;
+ };
+type OrderStatus = 
+ variant {
+   cancelled;
+   confirmed;
+   delivered;
+   pending;
+   shipped;
+ };
+type OrderItem = 
+ record {
+   color: text;
+   price: nat;
+   productId: nat;
+   productName: text;
+   quantity: nat;
+   size: text;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   createdAt: int;
+   id: OrderId;
+   items: vec OrderItem;
+   paymentMethod: PaymentMethod;
+   shippingAddress: Address;
+   status: OrderStatus;
+   totalAmount: nat;
+   updatedAt: int;
+   userId: UserId;
+ };
+type Category = 
+ variant {
+   casual;
+   ethnic;
+   kurta;
+   partyWear;
+   salwar;
+   saree;
+ };
+type CartItem = 
+ record {
+   color: text;
+   productId: ProductId;
+   quantity: nat;
+   size: text;
+ };
+type Cart = 
+ record {
+   items: vec CartItem;
+   updatedAt: int;
+   userId: UserId;
+ };
+type Address = 
+ record {
+   city: text;
+   fullName: text;
+   line1: text;
+   line2: text;
+   phone: text;
+   pincode: text;
+   state: text;
+ };
+service : {
+  addToCart: (item: CartItem) -> ();
+  addToWishlist: (productId: ProductId) -> ();
+  clearCart: () -> ();
+  filterProducts: (filter: ProductFilter) -> (vec Product) query;
+  getCart: () -> (Cart) query;
+  getMyOrders: () -> (vec Order) query;
+  getMyProfile: () -> (opt UserProfile) query;
+  getOrder: (orderId: OrderId) -> (opt Order) query;
+  getProduct: (id: ProductId) -> (opt Product) query;
+  getProducts: () -> (vec Product) query;
+  getWishlist: () -> (Wishlist) query;
+  placeOrder: (req: PlaceOrderRequest) -> (Order);
+  removeFromCart: (productId: nat, size: text, color: text) -> ();
+  removeFromWishlist: (productId: ProductId) -> ();
+  saveProfile: (profile: UserProfile) -> ();
+  searchProducts: (keyword: text) -> (vec Product) query;
+  updateCartQuantity: (productId: nat, size: text, color: text, quantity:
+   nat) -> ();
+}
