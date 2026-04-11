@@ -21,10 +21,10 @@ import {
   MapPin,
   Package,
   ShoppingBag,
-  Smartphone,
+    Smartphone,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Step = 1 | 2 | 3;
 
@@ -124,6 +124,7 @@ const EMPTY_ADDRESS: ShippingAddress = {
 
 function StepIndicator({ currentStep }: { currentStep: Step }) {
   const steps: Step[] = [1, 2, 3];
+
   return (
     <div
       className="flex items-center gap-0"
@@ -183,6 +184,7 @@ function OrderSummaryCard({
   grandTotal,
   compact,
 }: OrderSummaryProps) {
+
   return (
     <div
       className="bg-card border border-border rounded-xl p-5 space-y-4 h-fit sticky top-24"
@@ -238,10 +240,28 @@ export function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("upi");
   const [orderId, setOrderId] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
+
+  // Load Razorpay script
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => {
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
+    };
+  }, []);
 
   const deliveryFee = totalPrice >= DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
   const grandTotal = totalPrice + deliveryFee;
-
+  const paymentLabel = PAYMENT_OPTIONS.find(
+    (opt) => opt.value === paymentMethod
+  )?.label || "Select Payment Method";
+  
   function validateAddress(): boolean {
     const errors: Partial<ShippingAddress> = {};
     if (!address.fullName.trim()) errors.fullName = "Required";
@@ -260,54 +280,85 @@ export function CheckoutPage() {
     if (validateAddress()) setStep(2);
   }
 
-  function handlePlaceOrder() {
-    const id = generateOrderId();
-    setOrderId(id);
-    setShowModal(true);
-    clearCart();
+  async function handlePlaceOrder() {
+    setIsProcessing(true);
+    setPaymentError(null);
+
+    try {
+      if (paymentMethod !== "cod") {
+        const orderResponse = await fetch("http://localhost:3000/api/payments/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: grandTotal, currency: "INR" }),
+      });
+
+      if (!orderResponse.ok) throw new Error("Failed to create order");
+      const razorpayOrder = await orderResponse.json();
+
+      const Razorpay = (window as any).Razorpay;
+      if (!Razorpay) throw new Error("Razorpay not loaded");
+
+      const options = {
+        key: "rzp_live_SElbMCml3XALWx",
+        order_id: razorpayOrder.id,
+        amount: razorpayOrder.amount,
+        currency: "INR",
+        name: "Simran's Vastra",
+        description: "Fashion & Accessories",
+        email: "customer@simrans-vastra.com",
+        contact: address.phone,
+        prefill: {
+          name: address.fullName,
+          contact: address.phone,
+        },
+        theme: { color: "#1f2937" },
+        handler: async (response: any) => {
+          try {
+            const verifyResponse = await fetch("http://localhost:3000/api/payments/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                orderId: razorpayOrder.id,
+                paymentId: response.razorpay_payment_id,
+                signature: response.razorpay_signature,
+              }),
+            });
+
+            const result = await verifyResponse.json();
+            if (result.success) {
+              const id = generateOrderId();
+              setOrderId(id);
+              setShowModal(true);
+              clearCart();
+              setIsProcessing(false);
+            }
+          } catch (error: any) {
+            setPaymentError(error.message);
+            setIsProcessing(false);
+          }
+        },
+        modal: {
+          ondismiss() {
+            setPaymentError("Payment cancelled");
+            setIsProcessing(false);
+          },
+        },
+      };
+
+      new Razorpay(options).open();
+    } else {
+      const id = generateOrderId();
+      setOrderId(id);
+      setShowModal(true);
+      clearCart();
+      setIsProcessing(false);
+    }
+    } catch (error: any) {
+      setPaymentError(error.message);
+      setIsProcessing(false);
+    }
   }
 
-  const paymentLabel =
-    PAYMENT_OPTIONS.find((p) => p.value === paymentMethod)?.label ?? "";
-
-  // Empty cart redirect hint
-  if (items.length === 0 && !orderId) {
-    return (
-      <div
-        className="flex flex-col items-center justify-center py-24 gap-5"
-        data-ocid="checkout-empty"
-      >
-        <ShoppingBag
-          size={48}
-          className="text-muted-foreground/40"
-          strokeWidth={1.5}
-        />
-        <h2 className="font-display text-xl font-bold text-foreground">
-          Your bag is empty
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Add items to your bag before checking out.
-        </p>
-        <Button
-          asChild
-          className="bg-primary text-primary-foreground h-10 px-8"
-        >
-          <Link
-            to="/products"
-            search={{
-              category: undefined,
-              q: undefined,
-              isFestiveOffer: undefined,
-              isNew: undefined,
-              sort: undefined,
-            }}
-          >
-            Shop Now
-          </Link>
-        </Button>
-      </div>
-    );
-  }
 
   return (
     <>
@@ -692,13 +743,19 @@ export function CheckoutPage() {
                       Back
                     </Button>
                     <Button
-                      className="flex-1 bg-primary text-primary-foreground font-semibold h-11"
+                      className="flex-1 bg-primary text-primary-foreground font-semibold h-11 disabled:opacity-50"
                       onClick={handlePlaceOrder}
+                      disabled={isProcessing}
                       data-ocid="checkout-place-order-btn"
                     >
-                      Place Order · {formatPrice(grandTotal)}
+                      {isProcessing ? "Processing..." : `Place Order · ${formatPrice(grandTotal)}`}
                     </Button>
                   </div>
+                  {paymentError && (
+                    <p className="text-xs text-destructive text-center bg-red-50 rounded p-2">
+                      {paymentError}
+                    </p>
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -738,7 +795,7 @@ export function CheckoutPage() {
           </AlertDialogHeader>
 
           <p className="text-sm text-muted-foreground -mt-2">
-            Thank you for shopping with Shringar! Your order is being prepared.
+            Thank you for shopping with Simran's Vastra! Your order is being prepared.
           </p>
 
           <div className="bg-muted/40 rounded-xl p-4 text-left space-y-2.5 text-sm mt-2">

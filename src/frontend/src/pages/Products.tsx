@@ -32,7 +32,7 @@ const ALL_PRODUCTS: Product[] = [
   {
     id: "p1",
     name: "Handloom Kanchipuram Silk Saree",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description: "Pure silk saree with zari border",
     category: "sarees",
     images: ["/assets/generated/saree-kanchipuram.dim_600x800.jpg"],
@@ -51,7 +51,7 @@ const ALL_PRODUCTS: Product[] = [
   {
     id: "p2",
     name: "Embellished Anarkali Suit",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description: "Heavy embroidered georgette suit",
     category: "salwar-suits",
     images: ["/assets/generated/anarkali-suit.dim_600x800.jpg"],
@@ -69,7 +69,7 @@ const ALL_PRODUCTS: Product[] = [
   {
     id: "p3",
     name: "Banarasi Silk Bridal Lehenga",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description: "Opulent bridal lehenga with dupatta",
     category: "lehengas",
     images: ["/assets/generated/lehenga-banarasi.dim_600x800.jpg"],
@@ -88,7 +88,7 @@ const ALL_PRODUCTS: Product[] = [
   {
     id: "p4",
     name: "Printed Cotton Kurta Set",
-    brand: "Shringar Daily",
+    brand: "Simran's Vastra Daily",
     description: "Breezy block-print kurta with palazoo",
     category: "kurta-sets",
     images: ["/assets/generated/kurta-cotton.dim_600x800.jpg"],
@@ -107,7 +107,7 @@ const ALL_PRODUCTS: Product[] = [
   {
     id: "p5",
     name: "Velvet Mirror Work Lehenga",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description: "Festive velvet with hand-set mirrors",
     category: "lehengas",
     images: ["/assets/generated/lehenga-velvet.dim_600x800.jpg"],
@@ -126,7 +126,7 @@ const ALL_PRODUCTS: Product[] = [
   {
     id: "p6",
     name: "Organza Saree with Embroidery",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description: "Delicate organza with zardosi work",
     category: "sarees",
     images: ["/assets/generated/saree-organza.dim_600x800.jpg"],
@@ -145,7 +145,7 @@ const ALL_PRODUCTS: Product[] = [
   {
     id: "p7",
     name: "Chikankari Kurta Set",
-    brand: "Shringar Daily",
+    brand: "Simran's Vastra Daily",
     description: "Authentic Lucknowi chikankari work",
     category: "kurta-sets",
     images: ["/assets/generated/kurta-cotton.dim_600x800.jpg"],
@@ -164,7 +164,7 @@ const ALL_PRODUCTS: Product[] = [
   {
     id: "p8",
     name: "Designer Party Wear Gown",
-    brand: "Shringar Eve",
+    brand: "Simran's Vastra Eve",
     description: "Floor-length net gown with sequin work",
     category: "party-wear",
     images: ["/assets/generated/lehenga-velvet.dim_600x800.jpg"],
@@ -182,7 +182,7 @@ const ALL_PRODUCTS: Product[] = [
   {
     id: "p9",
     name: "Chanderi Silk Salwar Suit",
-    brand: "Shringar Daily",
+    brand: "Simran's Vastra Daily",
     description: "Lightweight chanderi with delicate prints",
     category: "salwar-suits",
     images: ["/assets/generated/anarkali-suit.dim_600x800.jpg"],
@@ -201,7 +201,7 @@ const ALL_PRODUCTS: Product[] = [
   {
     id: "p10",
     name: "Indo-Western Dhoti Pant Set",
-    brand: "Shringar Fusion",
+    brand: "Simran's Vastra Fusion",
     description: "Contemporary fusion with ethnic flair",
     category: "ethnic-fusion",
     images: ["/assets/generated/kurta-cotton.dim_600x800.jpg"],
@@ -220,7 +220,7 @@ const ALL_PRODUCTS: Product[] = [
   {
     id: "p11",
     name: "Floral Casual Kurti with Palazzo",
-    brand: "Shringar Daily",
+    brand: "Simran's Vastra Daily",
     description: "Easy breezy floral day-wear set",
     category: "casual-dresses",
     images: ["/assets/generated/kurta-cotton.dim_600x800.jpg"],
@@ -238,7 +238,7 @@ const ALL_PRODUCTS: Product[] = [
   {
     id: "p12",
     name: "Royal Sherwani-Inspired Kurta Set",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description: "Regal embroidered festive kurta set",
     category: "kurta-sets",
     images: ["/assets/generated/anarkali-suit.dim_600x800.jpg"],

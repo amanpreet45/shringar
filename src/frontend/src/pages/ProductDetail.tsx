@@ -46,7 +46,7 @@ const PRODUCTS: Product[] = [
   {
     id: "p1",
     name: "Handloom Kanchipuram Silk Saree",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description:
       "This exquisite Kanchipuram silk saree is woven by master weavers in Tamil Nadu. The intricate zari work depicts traditional temple motifs, making it perfect for weddings and grand festive occasions. The rich luster of the silk and the weight of the gold zari create an heirloom-quality piece that will be treasured for generations.",
     category: "sarees",
@@ -69,7 +69,7 @@ const PRODUCTS: Product[] = [
   {
     id: "p2",
     name: "Embellished Anarkali Suit",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description:
       "A statement Anarkali suit featuring heavy hand embroidery with mirror work and thread work. The floor-length silhouette flatters all body types and the churidar adds a touch of traditional elegance.",
     category: "salwar-suits",
@@ -88,7 +88,7 @@ const PRODUCTS: Product[] = [
   {
     id: "p3",
     name: "Banarasi Silk Lehenga",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description:
       "A bridal masterpiece in Banarasi silk with gold zari motifs. Includes a matching blouse and dupatta. The fine weaving and luxurious texture make this a perfect ensemble for the most special occasions.",
     category: "lehengas",
@@ -108,7 +108,7 @@ const PRODUCTS: Product[] = [
   {
     id: "p4",
     name: "Printed Cotton Kurta Set",
-    brand: "Shringar Daily",
+    brand: "Simran's Vastra Daily",
     description:
       "Lightweight block-printed cotton kurta with palazzo pants. The breathable fabric and relaxed fit make it ideal for daily wear, casual outings, and office-appropriate ethnic looks.",
     category: "kurta-sets",
@@ -128,7 +128,7 @@ const PRODUCTS: Product[] = [
   {
     id: "p5",
     name: "Velvet Mirror Work Lehenga",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description:
       "Statement velvet lehenga with traditional Rajasthani mirror work embroidery. The deep hue and intricate handiwork make it perfect for festive parties and family celebrations.",
     category: "lehengas",
@@ -147,7 +147,7 @@ const PRODUCTS: Product[] = [
   {
     id: "p6",
     name: "Organza Saree with Embroidery",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description:
       "Delicate organza saree with hand-embroidered floral motifs and sequin work along the border and pallu. The lightweight fabric drapes beautifully and the embellishments catch the light exquisitely.",
     category: "sarees",
@@ -167,7 +167,7 @@ const PRODUCTS: Product[] = [
   {
     id: "p7",
     name: "Festive Sharara Set",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description:
       "Stunning sharara set in embroidered net fabric. The flared sharara and heavily embellished kurta create a dramatic look perfect for Eid, Diwali, and festive celebrations.",
     category: "salwar-suits",
@@ -187,7 +187,7 @@ const PRODUCTS: Product[] = [
   {
     id: "p8",
     name: "Chanderi Silk Kurta Set",
-    brand: "Shringar Daily",
+    brand: "Simran's Vastra Daily",
     description:
       "Elegant Chanderi silk kurta with matching pants and dupatta. Subtle woven patterns and a delicate sheen give this set a refined look suitable for work and casual dining.",
     category: "kurta-sets",

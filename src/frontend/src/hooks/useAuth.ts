@@ -1,23 +1,39 @@
-import { useInternetIdentity } from "@caffeineai/core-infrastructure";
+import { useState, useEffect } from "react";
+import { useNavigate } from "@tanstack/react-router";
 
 interface UseAuthReturn {
   isAuthenticated: boolean;
   isLoading: boolean;
-  principal: string | null;
+  userId: string | null;
   login: () => void;
   logout: () => void;
 }
 
 export function useAuth(): UseAuthReturn {
-  const { login, clear, loginStatus, identity } = useInternetIdentity();
+  const navigate = useNavigate();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [userId, setUserId] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const isAuthenticated = loginStatus === "success";
-  const isLoading = loginStatus === "logging-in";
-  const principal = identity?.getPrincipal().toText() ?? null;
+  useEffect(() => {
+    const token = localStorage.getItem("auth_token");
+    const storedUserId = localStorage.getItem("user_id");
+    setIsAuthenticated(!!token);
+    setUserId(storedUserId);
+    setIsLoading(false);
+  }, []);
 
-  const logout = () => {
-    clear();
+  const login = () => {
+    void navigate({ to: "/login" });
   };
 
-  return { isAuthenticated, isLoading, principal, login, logout };
+  const logout = () => {
+    localStorage.removeItem("auth_token");
+    localStorage.removeItem("user_id");
+    setIsAuthenticated(false);
+    setUserId(null);
+    void navigate({ to: "/" });
+  };
+
+  return { isAuthenticated, isLoading, userId, login, logout };
 }

@@ -57,7 +57,7 @@ export function Header({ cartCount = 0, wishlistCount = 0 }: HeaderProps) {
       {/* Top announcement strip */}
       <div className="bg-primary text-primary-foreground text-center text-xs py-1.5 px-4 font-body tracking-wide">
         Free shipping on orders above ₹999 · Use code{" "}
-        <span className="font-bold">SHRINGAR10</span> for 10% off
+        <span className="font-bold">SIMRAN'S VASTRA10</span> for 10% off
       </div>
 
       {/* Main header */}
@@ -80,7 +80,7 @@ export function Header({ cartCount = 0, wishlistCount = 0 }: HeaderProps) {
             data-ocid="header-logo"
           >
             <span className="font-display text-2xl font-bold text-primary tracking-tight">
-              Shringar
+              Simran's Vastra
             </span>
             <span className="hidden sm:block text-accent text-xs font-body tracking-[0.2em] uppercase mt-0.5">
               ✦ Luxe

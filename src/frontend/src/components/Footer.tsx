@@ -73,7 +73,7 @@ export function Footer() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <div className="font-display text-2xl font-bold text-primary">
-              Shringar
+              Simran's Vastra
             </div>
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
               Celebrating the timeless elegance of Indian fashion. Curated
@@ -150,7 +150,7 @@ export function Footer() {
 
         <div className="flex flex-col sm:flex-row justify-between items-center gap-3">
           <p className="text-xs text-muted-foreground">
-            © {year} Shringar. All rights reserved.
+            © {year} Simran's Vastra. All rights reserved.
           </p>
           <p className="text-xs text-muted-foreground">
             Built with love using{" "}

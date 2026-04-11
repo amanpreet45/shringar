@@ -153,7 +153,7 @@ const ORDERS_MAP: Record<
       {
         id: "p1",
         name: "Handloom Kanchipuram Silk Saree",
-        brand: "Shringar Luxe",
+        brand: "Simran's Vastra Luxe",
         size: "Free Size",
         color: "Burgundy",
         qty: 1,
@@ -183,7 +183,7 @@ const ORDERS_MAP: Record<
       {
         id: "p2",
         name: "Embellished Anarkali Suit",
-        brand: "Shringar Luxe",
+        brand: "Simran's Vastra Luxe",
         size: "M",
         color: "Maroon",
         qty: 1,
@@ -193,7 +193,7 @@ const ORDERS_MAP: Record<
       {
         id: "p3",
         name: "Printed Cotton Kurta Set",
-        brand: "Shringar Daily",
+        brand: "Simran's Vastra Daily",
         size: "M",
         color: "Indigo",
         qty: 2,

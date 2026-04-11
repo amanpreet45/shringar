@@ -20,6 +20,7 @@ import { ProductDetailPage } from "@/pages/ProductDetail";
 import { ProductsPage } from "@/pages/Products";
 import { ProfilePage } from "@/pages/Profile";
 import { WishlistPage } from "@/pages/Wishlist";
+import { LoginPage } from "@/pages/Login";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -68,6 +69,12 @@ const cartRoute = createRoute({
   component: CartPage,
 });
 
+const loginRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/login",
+  component: LoginPage,
+});
+
 const wishlistRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/wishlist",
@@ -99,6 +106,7 @@ const profileRoute = createRoute({
 });
 
 const routeTree = rootRoute.addChildren([
+  loginRoute,
   homeRoute,
   productsRoute,
   productDetailRoute,

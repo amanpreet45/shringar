@@ -10,7 +10,7 @@ const SAMPLE_PRODUCTS: Product[] = [
   {
     id: "p3",
     name: "Banarasi Silk Lehenga",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description: "Bridal Banarasi silk lehenga with intricate zari work.",
     category: "lehengas",
     images: ["/assets/generated/lehenga-banarasi.dim_600x800.jpg"],
@@ -29,7 +29,7 @@ const SAMPLE_PRODUCTS: Product[] = [
   {
     id: "p6",
     name: "Organza Saree with Embroidery",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description: "Elegant organza saree with delicate floral embroidery.",
     category: "sarees",
     images: ["/assets/generated/saree-organza.dim_600x800.jpg"],
@@ -48,7 +48,7 @@ const SAMPLE_PRODUCTS: Product[] = [
   {
     id: "p9",
     name: "Embroidered Anarkali Kurta Set",
-    brand: "Shringar Daily",
+    brand: "Simran's Vastra Daily",
     description: "Stunning anarkali kurta with palazzo pants.",
     category: "kurta-sets",
     images: ["/assets/generated/anarkali-suit.dim_600x800.jpg"],
@@ -66,7 +66,7 @@ const SAMPLE_PRODUCTS: Product[] = [
   {
     id: "p12",
     name: "Raw Silk Party Gown",
-    brand: "Shringar Luxe",
+    brand: "Simran's Vastra Luxe",
     description: "Elegant raw silk floor-length gown for festive occasions.",
     category: "party-wear",
     images: ["/assets/generated/party-gown.dim_600x800.jpg"],
