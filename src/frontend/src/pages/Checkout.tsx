@@ -281,12 +281,13 @@ export function CheckoutPage() {
   }
 
   async function handlePlaceOrder() {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api";
     setIsProcessing(true);
     setPaymentError(null);
 
     try {
       if (paymentMethod !== "cod") {
-        const orderResponse = await fetch("http://localhost:3000/api/payments/order", {
+        const orderResponse = await fetch(`${import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api"}/payments/order`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ amount: grandTotal, currency: "INR" }),
@@ -314,7 +315,7 @@ export function CheckoutPage() {
         theme: { color: "#1f2937" },
         handler: async (response: any) => {
           try {
-            const verifyResponse = await fetch("http://localhost:3000/api/payments/verify", {
+            const verifyResponse = await fetch(`${import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api"}/payments/verify`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
