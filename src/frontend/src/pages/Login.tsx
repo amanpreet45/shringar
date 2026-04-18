@@ -1,9 +1,21 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { AUTH_CHANGED_EVENT } from "@/hooks/useAuth";
 import { useNavigate } from "@tanstack/react-router";
-import { Mail, Lock } from "lucide-react";
+import { Lock, Mail } from "lucide-react";
 import { useState } from "react";
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api";
+
+interface AuthResponse {
+  success?: boolean;
+  userId?: string;
+  token?: string;
+  email?: string;
+  error?: string;
+  message?: string;
+}
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -12,65 +24,105 @@ export function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const saveSession = (data: AuthResponse) => {
+    if (!data.token || !data.userId) {
+      throw new Error("Login response was missing account details");
+    }
+
+    localStorage.setItem("auth_token", data.token);
+    localStorage.setItem("user_id", String(data.userId));
+    localStorage.setItem("user_email", data.email ?? email);
+    window.dispatchEvent(new Event(AUTH_CHANGED_EVENT));
+    void navigate({ to: "/" });
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api"}/auth/login`, {
+      const response = await fetch(`${API_BASE_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: email.trim(), password }),
       });
 
-      const data = await response.json();
+      const data = (await response.json()) as AuthResponse;
 
       if (!response.ok) {
-        setError(data.message || "Login failed");
+        setError(data.error || data.message || "Login failed");
         return;
       }
 
-      localStorage.setItem("auth_token", data.token);
-      localStorage.setItem("user_id", data.userId);
-      window.location.href = "/";
-    } catch (err: any) {
-      setError(err.message || "Something went wrong");
+      saveSession(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
       setIsLoading(false);
     }
   };
-
   const handleSignup = async (e: React.MouseEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
 
+    // Frontend validation
     if (!email || !password) {
-      setError("Please fill in all fields");
+      setError("Please fill in email and password");
+      setIsLoading(false);
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      setError("Invalid email format");
+      setIsLoading(false);
+      return;
+    }
+
+    if (password.length < 8) {
+      setError("Password must be at least 8 characters");
+      setIsLoading(false);
+      return;
+    }
+
+    if (!/[A-Z]/.test(password)) {
+      setError("Password must include uppercase letters");
+      setIsLoading(false);
+      return;
+    }
+
+    if (!/[0-9]/.test(password)) {
+      setError("Password must include numbers");
       setIsLoading(false);
       return;
     }
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api"}/auth/register`, {
+      console.log("Attempting to register:", email);
+      const response = await fetch(`${API_BASE_URL}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: email.trim(), password }),
       });
 
-      const data = await response.json();
+      const data = (await response.json()) as AuthResponse;
+      console.log("Register response:", data);
 
       if (!response.ok) {
-        setError(data.message || "Signup failed");
+        setError(data.error || data.message || "Signup failed");
         return;
       }
 
-      localStorage.setItem("auth_token", data.token);
-      localStorage.setItem("user_id", data.userId);
-      window.location.href = "/";
-    } catch (err: any) {
-      setError(err.message || "Something went wrong");
+      setError(null);
+      setEmail("");
+      setPassword("");
+      alert(`✅ Account created! Check your email at ${data.email} for verification link.`);
+    } catch (err) {
+      const errorMsg = err instanceof Error ? err.message : "Network error";
+      setError(errorMsg);
+      console.error("Signup error:", err);
     } finally {
       setIsLoading(false);
     }
@@ -81,7 +133,7 @@ export function LoginPage() {
       <div className="w-full max-w-md bg-card border border-border rounded-2xl p-8 shadow-lg">
         <div className="text-center mb-8">
           <h1 className="font-display text-3xl font-bold text-foreground">Simran's Vastra</h1>
-          <p className="text-muted-foreground text-sm mt-2">✦ Luxe Fashion & Accessories</p>
+          <p className="text-muted-foreground text-sm mt-2">Secure customer account</p>
         </div>
 
         {error && (
@@ -128,7 +180,7 @@ export function LoginPage() {
             className="w-full bg-primary text-primary-foreground font-semibold h-10"
             disabled={isLoading || !email || !password}
           >
-            {isLoading ? "Logging in..." : "Login"}
+            {isLoading ? "Signing in..." : "Sign In"}
           </Button>
         </form>
 
@@ -141,16 +193,18 @@ export function LoginPage() {
           </div>
         </div>
 
+        <p className="text-xs text-muted-foreground text-center mb-3">
+          Use Create Account once for a new email, then sign in anytime.
+        </p>
+
         <Button
           onClick={handleSignup}
           variant="outline"
           className="w-full border-primary text-primary hover:bg-primary/5 font-semibold h-10"
           disabled={isLoading || !email || !password}
         >
-          {isLoading ? "Creating..." : "Sign Up"}
+          {isLoading ? "Creating account..." : "Create Account"}
         </Button>
-
-        <p className="text-xs text-muted-foreground text-center mt-6">Demo: test@simrans-vastra.com / password123</p>
       </div>
     </div>
   );

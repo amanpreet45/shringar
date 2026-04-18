@@ -12,7 +12,6 @@ import {
 
 import { CartPage } from "@/pages/Cart";
 import { CheckoutPage } from "@/pages/Checkout";
-// Lazy page imports — inline for now as the app grows
 import { HomePage } from "@/pages/Home";
 import { OrderDetailPage } from "@/pages/OrderDetail";
 import { OrdersPage } from "@/pages/Orders";
@@ -21,6 +20,7 @@ import { ProductsPage } from "@/pages/Products";
 import { ProfilePage } from "@/pages/Profile";
 import { WishlistPage } from "@/pages/Wishlist";
 import { LoginPage } from "@/pages/Login";
+import { VerifyEmailPage } from "@/pages/VerifyEmail";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -28,7 +28,6 @@ const queryClient = new QueryClient({
   },
 });
 
-// Root route — wraps everything
 const rootRoute = createRootRoute({
   component: () => (
     <Layout>
@@ -37,7 +36,6 @@ const rootRoute = createRootRoute({
   ),
 });
 
-// Page routes
 const homeRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
@@ -75,6 +73,15 @@ const loginRoute = createRoute({
   component: LoginPage,
 });
 
+const verifyEmailRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/verify-email",
+  component: VerifyEmailPage,
+  validateSearch: (search: Record<string, unknown>) => ({
+    token: (search.token as string | undefined) ?? undefined,
+  }),
+});
+
 const wishlistRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/wishlist",
@@ -107,6 +114,7 @@ const profileRoute = createRoute({
 
 const routeTree = rootRoute.addChildren([
   loginRoute,
+  verifyEmailRoute,
   homeRoute,
   productsRoute,
   productDetailRoute,

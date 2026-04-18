@@ -1,6 +1,8 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { useAuth } from "@/hooks/useAuth";
+import { getOrderForUser } from "@/lib/orders";
 import { cn } from "@/lib/utils";
 import type { OrderStatus } from "@/types";
 import { Link, useParams } from "@tanstack/react-router";
@@ -206,7 +208,50 @@ const ORDERS_MAP: Record<
 
 export function OrderDetailPage() {
   const { orderId } = useParams({ from: "/orders/$orderId" });
-  const order = ORDERS_MAP[orderId] ?? ORDERS_MAP["SHR-2026-0041"];
+  const { isAuthenticated, userId, login } = useAuth();
+  const order = userId ? getOrderForUser(userId, orderId) : null;
+
+  if (!isAuthenticated) {
+    return (
+      <div className="max-w-sm mx-auto py-24 text-center space-y-4">
+        <Package
+          size={40}
+          className="mx-auto text-primary/40"
+          strokeWidth={1.5}
+        />
+        <h1 className="font-display text-2xl font-bold text-foreground">
+          Login to view this order
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          Order details are private to your account.
+        </p>
+        <Button className="bg-primary text-primary-foreground" onClick={login}>
+          Login
+        </Button>
+      </div>
+    );
+  }
+
+  if (!order) {
+    return (
+      <div className="max-w-sm mx-auto py-24 text-center space-y-4">
+        <Package
+          size={40}
+          className="mx-auto text-primary/40"
+          strokeWidth={1.5}
+        />
+        <h1 className="font-display text-2xl font-bold text-foreground">
+          Order not found
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          This order is not linked to your account.
+        </p>
+        <Button asChild className="bg-primary text-primary-foreground">
+          <Link to="/orders">Back to My Orders</Link>
+        </Button>
+      </div>
+    );
+  }
 
   const currentStepIdx = STATUS_ORDER.indexOf(order.status);
   const isCancelled = order.status === "cancelled";

@@ -12,6 +12,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
+import { useAuth } from "@/hooks/useAuth";
+import { saveOrderForUser } from "@/lib/orders";
 import type { PaymentMethod, ShippingAddress } from "@/types";
 import { Link } from "@tanstack/react-router";
 import {
@@ -232,6 +234,7 @@ function OrderSummaryCard({
 
 export function CheckoutPage() {
   const { items, totalPrice, totalSavings, clearCart } = useCartContext();
+  const { userId } = useAuth();
   const [step, setStep] = useState<Step>(1);
   const [address, setAddress] = useState<ShippingAddress>(EMPTY_ADDRESS);
   const [addressErrors, setAddressErrors] = useState<Partial<ShippingAddress>>(
@@ -280,6 +283,38 @@ export function CheckoutPage() {
     if (validateAddress()) setStep(2);
   }
 
+  function saveCurrentOrder(id: string) {
+    if (!userId) {
+      throw new Error("Please login before placing your order");
+    }
+
+    saveOrderForUser({
+      id,
+      userId,
+      date: new Intl.DateTimeFormat("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(new Date()),
+      status: "confirmed",
+      total: grandTotal,
+      savings: totalSavings,
+      paymentMethod,
+      shippingAddress: address,
+      createdAt: Date.now(),
+      items: items.map((item) => ({
+        id: item.productId,
+        name: item.product.name,
+        brand: item.product.brand,
+        size: item.size,
+        color: item.color,
+        qty: item.quantity,
+        price: item.product.price,
+        image: item.product.images[0] ?? "/assets/images/placeholder.svg",
+      })),
+    });
+  }
+
   async function handlePlaceOrder() {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api";
     setIsProcessing(true);
@@ -287,7 +322,7 @@ export function CheckoutPage() {
 
     try {
       if (paymentMethod !== "cod") {
-        const orderResponse = await fetch(`${import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api"}/payments/order`, {
+        const orderResponse = await fetch(`${apiBaseUrl}/payments/order`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ amount: grandTotal, currency: "INR" }),
@@ -295,17 +330,20 @@ export function CheckoutPage() {
 
       if (!orderResponse.ok) throw new Error("Failed to create order");
       const razorpayOrder = await orderResponse.json();
+      const checkoutAmount = Math.round(grandTotal * 100);
+      if (!Number.isFinite(checkoutAmount) || checkoutAmount <= 0) {
+        throw new Error("Invalid payment amount");
+      }
 
       const Razorpay = (window as any).Razorpay;
       if (!Razorpay) throw new Error("Razorpay not loaded");
 
       const options = {
         key: "rzp_live_SElbMCml3XALWx",
-        order_id: razorpayOrder.id,
-        amount: razorpayOrder.amount,
-        currency: "INR",
+        amount: checkoutAmount,
+        currency: razorpayOrder.currency || "INR",
         name: "Simran's Vastra",
-        description: "Fashion & Accessories",
+        description: `Order total ${formatPrice(grandTotal)}`,
         email: "customer@simrans-vastra.com",
         contact: address.phone,
         prefill: {
@@ -315,7 +353,7 @@ export function CheckoutPage() {
         theme: { color: "#1f2937" },
         handler: async (response: any) => {
           try {
-            const verifyResponse = await fetch(`${import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api"}/payments/verify`, {
+            const verifyResponse = await fetch(`${apiBaseUrl}/payments/verify`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
@@ -328,6 +366,7 @@ export function CheckoutPage() {
             const result = await verifyResponse.json();
             if (result.success) {
               const id = generateOrderId();
+              saveCurrentOrder(id);
               setOrderId(id);
               setShowModal(true);
               clearCart();
@@ -349,6 +388,7 @@ export function CheckoutPage() {
       new Razorpay(options).open();
     } else {
       const id = generateOrderId();
+      saveCurrentOrder(id);
       setOrderId(id);
       setShowModal(true);
       clearCart();

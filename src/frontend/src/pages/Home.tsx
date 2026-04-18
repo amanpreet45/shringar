@@ -3,7 +3,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Category, Product } from "@/types";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
   Package,
@@ -242,22 +242,21 @@ export const SAMPLE_PRODUCTS: Product[] = [
   },
   {
     id: "p12",
-    name: "Embroidered Phulkari Dupatta Suit",
+    name: "Dupattas",
     brand: "Aura Heritage",
-    description:
-      "Vibrant Phulkari embroidered salwar suit inspired by traditional Punjabi craft.",
+    description: "Elegant dupatta with heritage-inspired detailing.",
     category: "salwar-suits",
-    images: ["/assets/generated/anarkali-suit.dim_600x800.jpg"],
-    price: 6800,
-    originalPrice: 9200,
-    discount: 26,
-    sizes: ["S", "M", "L", "XL", "XXL"],
+    images: ["/assets/images/products/dupattas/duppatta-01.png"],
+    price: 1899,
+    originalPrice: 1899,
+    discount: 0,
+    sizes: ["Free Size"],
     colors: ["Fuchsia", "Royal Blue"],
     material: "Cotton Silk",
     stock: 11,
     rating: 4.4,
     reviewCount: 104,
-    tags: ["phulkari", "punjabi", "embroidered"],
+    tags: ["dupatta", "heritage", "embroidered"],
   },
 ];
 
@@ -294,10 +293,12 @@ export function HomePage() {
   const { toggle: toggleWishlist, contains: isWishlisted } =
     useWishlistContext();
   const { addItem } = useCartContext();
+  const navigate = useNavigate();
   const trendingRef = useRef<HTMLDivElement>(null);
 
   const handleAddToCart = (product: Product, size: string) => {
     addItem(product, size, product.colors[0] ?? "Default");
+    void navigate({ to: "/checkout" });
   };
 
   return (

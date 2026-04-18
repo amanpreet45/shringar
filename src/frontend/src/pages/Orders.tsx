@@ -1,5 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
+import { getOrdersForUser } from "@/lib/orders";
 import { cn } from "@/lib/utils";
 import type { OrderStatus } from "@/types";
 import { Link } from "@tanstack/react-router";
@@ -13,65 +15,6 @@ interface OrderSummary {
   itemCount: number;
   items: { name: string; image: string }[];
 }
-
-const ORDERS: OrderSummary[] = [
-  {
-    id: "SHR-2026-0041",
-    date: "Apr 8, 2026",
-    status: "delivered",
-    total: 18500,
-    itemCount: 1,
-    items: [
-      {
-        name: "Handloom Kanchipuram Silk Saree",
-        image: "/assets/generated/saree-kanchipuram.dim_600x800.jpg",
-      },
-    ],
-  },
-  {
-    id: "SHR-2026-0039",
-    date: "Mar 25, 2026",
-    status: "shipped",
-    total: 22299,
-    itemCount: 2,
-    items: [
-      {
-        name: "Embellished Anarkali Suit",
-        image: "/assets/generated/anarkali-suit.dim_600x800.jpg",
-      },
-      {
-        name: "Printed Cotton Kurta Set",
-        image: "/assets/generated/kurta-cotton.dim_600x800.jpg",
-      },
-    ],
-  },
-  {
-    id: "SHR-2026-0036",
-    date: "Mar 10, 2026",
-    status: "delivered",
-    total: 2499,
-    itemCount: 1,
-    items: [
-      {
-        name: "Printed Cotton Kurta Set",
-        image: "/assets/generated/kurta-cotton.dim_600x800.jpg",
-      },
-    ],
-  },
-  {
-    id: "SHR-2026-0030",
-    date: "Feb 14, 2026",
-    status: "cancelled",
-    total: 45000,
-    itemCount: 1,
-    items: [
-      {
-        name: "Banarasi Silk Lehenga",
-        image: "/assets/generated/lehenga-banarasi.dim_600x800.jpg",
-      },
-    ],
-  },
-];
 
 function statusConfig(status: OrderStatus): {
   className: string;
@@ -141,7 +84,47 @@ function formatPrice(price: number) {
 }
 
 export function OrdersPage() {
-  if (ORDERS.length === 0) {
+  const { isAuthenticated, userId, login } = useAuth();
+  const orders: OrderSummary[] = userId
+    ? getOrdersForUser(userId).map((order) => ({
+        id: order.id,
+        date: order.date,
+        status: order.status,
+        total: order.total,
+        itemCount: order.items.reduce((sum, item) => sum + item.qty, 0),
+        items: order.items.map((item) => ({
+          name: item.name,
+          image: item.image,
+        })),
+      }))
+    : [];
+
+  if (!isAuthenticated) {
+    return (
+      <div
+        className="flex flex-col items-center justify-center py-24 gap-4 text-center"
+        data-ocid="orders-login-state"
+      >
+        <div className="w-20 h-20 rounded-full bg-primary/8 flex items-center justify-center">
+          <Package size={36} className="text-primary/40" strokeWidth={1.5} />
+        </div>
+        <h2 className="font-display text-2xl font-bold text-foreground">
+          Login to view your orders
+        </h2>
+        <p className="text-muted-foreground text-sm max-w-xs">
+          Your order history is private to your account.
+        </p>
+        <Button
+          className="bg-primary text-primary-foreground mt-2"
+          onClick={login}
+        >
+          Login
+        </Button>
+      </div>
+    );
+  }
+
+  if (orders.length === 0) {
     return (
       <div
         className="flex flex-col items-center justify-center py-24 gap-4 text-center"
@@ -187,14 +170,14 @@ export function OrdersPage() {
             My Orders
           </h1>
           <p className="text-sm text-muted-foreground mt-0.5">
-            {ORDERS.length} orders placed
+            {orders.length} orders placed
           </p>
         </div>
       </div>
 
       {/* Orders list */}
       <div className="space-y-3">
-        {ORDERS.map((order) => {
+        {orders.map((order) => {
           const { className, label, dotColor } = statusConfig(order.status);
           return (
             <Link
